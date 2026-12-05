@@ -166,6 +166,11 @@
   padding-bottom: 20px;
 }
 
+/* A dot alone (the root's start): no text, just room for the dot. */
+.bare {
+  height: calc(var(--y) + 26px);
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;

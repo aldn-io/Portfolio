@@ -43,7 +43,24 @@ function TreeRow({ row, headAction }: { row: Row; headAction?: Action }) {
   const dotVars = vars({ "--i": row.lane, "--c": branch.color });
   // A merge with nothing to say is just its date and the branch that ended.
   const compact = event.kind === "merge" && !event.title && !event.text;
+  // A milestone with nothing to say (the root's start) is just its dot.
+  const bare = event.kind === "milestone" && !event.title && !event.text && !row.isHead;
   const chip = compact ? source : branch;
+
+  if (bare) {
+    return (
+      <li className={cx(styles.row, styles.bare)} aria-hidden="true">
+        <div className={styles.graph}>
+          {row.segments.map((segment) => (
+            <SegmentLines key={segment.lane} segment={segment} />
+          ))}
+          {row.curve && <CurveLine curve={row.curve} />}
+          {row.out && <CurveLine curve={row.out} fromDot />}
+          <i className={cx(styles.dot, styles[row.dot])} style={dotVars} />
+        </div>
+      </li>
+    );
+  }
 
   return (
     <li className={cx(styles.row, compact && styles.compact)}>

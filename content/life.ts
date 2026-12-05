@@ -11,7 +11,8 @@ import type { Branch, TreeEvent } from "@/lib/types";
  *   as the merge, right after it, it splits off from that merge's dot (one
  *   internship ending and the next starting). The last event is HEAD;
  *   branches still running there fade out below it. A milestone without a
- *   title is just a marker (HEAD at "now").
+ *   title is just a marker (HEAD at "now"); anywhere
+ *   else, with no text either, just a dot (the root's start).
  * - Dates: "YYYY", "YYYY-MM", "YYYY-MM-DD" or "now".
  *
  * A project hangs from the branch it was built on:
@@ -56,7 +57,6 @@ export const events = [
     kind: "milestone",
     branch: "main",
     date: "2021-09-27",
-    title: "Initial commit",
   },
   {
     kind: "milestone",
