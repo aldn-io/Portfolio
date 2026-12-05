@@ -7,8 +7,11 @@ import type { Branch, TreeEvent } from "@/lib/types";
  *   share a color (all internships use the work color).
  * - `events`: a branch's first event is where it splits off; a `merge`
  *   joins it back (without a title it's a small row: date and branch only).
- *   Another event on a merged branch splits it off again. The last event is
- *   HEAD; branches still running there fade out below it.
+ *   Another event on a merged branch splits it off again; on the same date
+ *   as the merge, right after it, it splits off from that merge's dot (one
+ *   internship ending and the next starting). The last event is HEAD;
+ *   branches still running there fade out below it. A milestone without a
+ *   title is just a marker (HEAD at "now").
  * - Dates: "YYYY", "YYYY-MM", "YYYY-MM-DD" or "now".
  *
  * A project hangs from the branch it was built on:
@@ -75,6 +78,17 @@ export const events = [
     branch: "onestock",
     date: "2022-12-30",
   },
+  {
+    kind: "project",
+    branch: "epitech",
+    date: "2023-05",
+    title: "Zappy",
+    text: "A network game: AI players gather food and stones on a tile map and level up through group rituals; the first team with six players at the top level wins. Server in C, live viewer in C++ with Raylib. Epitech end-of-year project in a team of six. Built the AI client: players that feed themselves, collect stones and call each other to level up together.",
+    project: {
+      tags: ["C", "C++", "Raylib"],
+      links: [{ label: "Source code", href: "https://github.com/chaquentin/zappy" }],
+    },
+  },
 
   {
     kind: "milestone",
@@ -97,6 +111,12 @@ export const events = [
       links: [{ label: "Website", href: "https://gaelo.fr" }],
     },
   },
+  // Second internship at Pixilib: same date as the merge, so it splits off from that same point.
+  {
+    kind: "merge",
+    branch: "pixilib",
+    date: "2024-02-01",
+  },
   {
     kind: "milestone",
     branch: "pixilib",
@@ -111,16 +131,9 @@ export const events = [
   },
 
   {
-    kind: "milestone",
-    branch: "exchange",
-    date: "2024-08-30",
-    title: "Exchange at Keimyung University",
-    text: "Daegu, South Korea.",
-  },
-  {
     kind: "project",
     branch: "savy",
-    date: "2024-10", // placeholder
+    date: "2024-07",
     title: "Savy",
     text: "A language-learning app: practice speaking and writing with AI conversation partners. End-of-study project (Epitech Innovative Project), two years as an AI and back-end developer in a team of six.",
     project: {
@@ -133,11 +146,44 @@ export const events = [
     },
   },
   {
+    kind: "milestone",
+    branch: "exchange",
+    date: "2024-08-30",
+    title: "Exchange at Keimyung University",
+    text: "Daegu, South Korea.",
+  },
+  {
+    kind: "project",
+    branch: "exchange",
+    date: "2024-09",
+    title: "Gravity Fight",
+    text: "A fighting game built on real gravity, played on one screen with controllers. First-semester capstone game at Keimyung University, three months in a team of four. Worked on the gameplay and the gravity physics.",
+    project: {
+      image: "/projects/gravity-fight.jpg",
+      imageAlt: "Gravity Fight title art: a neon rocket and revolver around planets",
+      tags: ["Godot"],
+      links: [{ label: "Trailer", href: "https://www.youtube.com/watch?v=HXhCeTPcR6c" }],
+    },
+  },
+  {
+    kind: "project",
+    branch: "exchange",
+    date: "2025-03",
+    title: "Prophunt",
+    text: "A prop hunt game: one team hides as objects around the map, the other hunts them down. Second-semester capstone game at Keimyung University, three months in a team of six. Worked on the gameplay.",
+    project: {
+      image: "/projects/prophunt.jpg",
+      imageAlt: "Two hunter characters to choose from in Prophunt",
+      tags: ["Unity"],
+      links: [{ label: "Trailer", href: "https://www.youtube.com/watch?v=IeKeR6lU2Zg" }],
+    },
+  },
+  {
     kind: "merge",
     branch: "exchange",
     date: "2025-06-30",
     title: "Back from Daegu",
-    text: "Two semesters of game development, machine learning and computer graphics, a year-long game capstone project, and Korean.",
+    text: "Two semesters of game development, machine learning and computer graphics, a capstone game each semester, and Korean.",
   },
 
   {
@@ -163,7 +209,20 @@ export const events = [
   {
     kind: "merge",
     branch: "savy",
-    date: "2026-10", // placeholder
+    date: "2026-07",
+  },
+  // The internship ends where the job splits off.
+  {
+    kind: "merge",
+    branch: "capgemini",
+    date: "2026-09",
+  },
+  {
+    kind: "milestone",
+    branch: "capgemini",
+    date: "2026-09",
+    title: "Developer at Capgemini",
+    text: "Full-time, permanent contract, still on the same internal tool.",
   },
   {
     kind: "merge",
@@ -173,11 +232,10 @@ export const events = [
     text: "State-approved Master's-level degree (EQF level 7) in software engineering and IT security, plus the Software Engineering Expert certification (RNCP level 7).",
   },
 
+  // HEAD: where things stand today.
   {
     kind: "milestone",
     branch: "capgemini",
     date: "now",
-    title: "Developer at Capgemini",
-    text: "Full-time since September 2026, still on the same internal tool.",
   },
 ] satisfies TreeEvent[];
