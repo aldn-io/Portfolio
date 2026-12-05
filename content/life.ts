@@ -160,9 +160,8 @@ export const events = [
     text: "A fighting game built on real gravity, played on one screen with controllers. First-semester capstone game at Keimyung University, three months in a team of four. Worked on the gameplay and the gravity physics.",
     project: {
       image: "/projects/gravity-fight.jpg",
-      imageAlt: "Gravity Fight title art: a neon rocket and revolver around planets",
+      imageAlt: "Gravity Fight title in pink neon, with a rocket and a revolver",
       tags: ["Godot"],
-      links: [{ label: "Trailer", href: "https://www.youtube.com/watch?v=HXhCeTPcR6c" }],
     },
   },
   {
@@ -175,7 +174,6 @@ export const events = [
       image: "/projects/prophunt.jpg",
       imageAlt: "Two hunter characters to choose from in Prophunt",
       tags: ["Unity"],
-      links: [{ label: "Trailer", href: "https://www.youtube.com/watch?v=IeKeR6lU2Zg" }],
     },
   },
   {
