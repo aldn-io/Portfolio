@@ -32,7 +32,7 @@ describe("layoutTree", () => {
     const label = (r: (typeof rows)[number]) =>
       r.event.title ?? (r.event.kind === "merge" ? `(${r.source.id} ends)` : `(${r.source.id})`);
     expect(rows.map((r) => [label(r), r.lane, r.branch.id])).toEqual([
-      ["Initial commit", 0, "main"],
+      ["(main)", 0, "main"],
       ["Started at Epitech", 1, "epitech"],
       ["Internship at OneStock", 2, "onestock"],
       ["(onestock ends)", 1, "epitech"],
