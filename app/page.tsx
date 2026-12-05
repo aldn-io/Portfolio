@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <header className={styles.header}>
-        <a href="#top" className={styles.brand}>
+        <a href={site.links.home ?? "#top"} className={styles.brand}>
           <BranchIcon />
           {site.handle}
         </a>

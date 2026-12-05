@@ -6,6 +6,8 @@ interface Site {
   /** Leave out to hide the email buttons. */
   email?: string;
   links: {
+    /** Where the handle in the header goes. Leave out to scroll back to the top. */
+    home?: string;
     github: string;
     linkedin?: string;
     /** A file in /public, e.g. "/resume.pdf". Leave out to hide the link. */
@@ -22,6 +24,7 @@ export const site: Site = {
   name: "Antonin Laudon",
   tagline: "Developer based in Toulouse, France.",
   links: {
+    home: "https://aldn.io",
     github: "https://github.com/aldn-io",
   },
   builtWith: "Next.js",
