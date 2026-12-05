@@ -29,31 +29,42 @@ describe("layoutTree", () => {
   it("lays out the real content in four lanes", () => {
     const { rows, laneCount } = layoutTree(lifeBranches, lifeEvents);
     expect(laneCount).toBe(4);
-    expect(rows.map((r) => [r.event.title ?? `(${r.source.id} ends)`, r.lane, r.branch.id])).toEqual([
+    const label = (r: (typeof rows)[number]) =>
+      r.event.title ?? (r.event.kind === "merge" ? `(${r.source.id} ends)` : `(${r.source.id})`);
+    expect(rows.map((r) => [label(r), r.lane, r.branch.id])).toEqual([
       ["Initial commit", 0, "main"],
       ["Started at Epitech", 1, "epitech"],
       ["Internship at OneStock", 2, "onestock"],
       ["(onestock ends)", 1, "epitech"],
+      ["Zappy", 1, "epitech"],
       ["Internship at Pixilib", 2, "pixilib"],
       ["GaelO", 2, "pixilib"],
+      // The part-time internship ends where the full-time one splits off.
+      ["(pixilib ends)", 1, "epitech"],
       ["Full-time at Pixilib", 2, "pixilib"],
       ["(pixilib ends)", 1, "epitech"],
-      ["Exchange at Keimyung University", 2, "exchange"],
-      ["Savy", 3, "savy"],
+      // Savy (July 2024 to July 2026) keeps lane 2, so what starts meanwhile goes to lane 3.
+      ["Savy", 2, "savy"],
+      ["Exchange at Keimyung University", 3, "exchange"],
+      ["Gravity Fight", 3, "exchange"],
+      ["Prophunt", 3, "exchange"],
       ["Back from Daegu", 1, "epitech"],
-      ["Back at Pixilib", 2, "pixilib"],
+      ["Back at Pixilib", 3, "pixilib"],
       ["(pixilib ends)", 1, "epitech"],
-      ["Internship at Capgemini", 2, "capgemini"],
+      ["Internship at Capgemini", 3, "capgemini"],
       ["(savy ends)", 1, "epitech"],
+      // The internship ends where the job splits off, back into lane 3.
+      ["(capgemini ends)", 1, "epitech"],
+      ["Developer at Capgemini", 3, "capgemini"],
       ["Graduated from Epitech", 0, "main"],
-      ["Developer at Capgemini", 2, "capgemini"],
+      ["(capgemini)", 3, "capgemini"],
     ]);
     // Capgemini is still running: HEAD sits on it, main and capgemini fade out below.
     const head = rows.at(-1)!;
     expect(head.isHead).toBe(true);
     expect(head.segments.map((s) => [s.lane, s.below])).toEqual([
       [0, "dashed"],
-      [2, "dashed"],
+      [3, "dashed"],
     ]);
   });
 
@@ -74,6 +85,67 @@ describe("layoutTree", () => {
     ]);
     expect(rows[4]!.curve).toEqual({ kind: "fork", from: 1, to: 2, color: "teal" });
     expect(rows[5]!.curve).toEqual({ kind: "merge", from: 2, to: 1, color: "teal" });
+  });
+
+  it("splits off from a merge's dot when it starts again on the same date", () => {
+    const { rows } = layoutTree(branches, [
+      m("main", "2019"),
+      m("school", "2020"),
+      m("internship", "2021-01"),
+      merge("internship", "2021-06-30"),
+      m("internship", "2021-06-30", "second internship"),
+      m("main", "now"),
+    ]);
+    const [, , , merged, again] = rows;
+    // The merge row draws the fork out of its own dot...
+    expect(merged!.curve).toEqual({ kind: "merge", from: 2, to: 1, color: "teal" });
+    expect(merged!.out).toEqual({ kind: "fork", from: 1, to: 2, color: "teal" });
+    // ...so the next row has no fork of its own, just the lane coming down.
+    expect(again!.curve).toBeUndefined();
+    expect(again!.segments.find((s) => s.lane === 2)).toEqual({
+      lane: 2,
+      color: "teal",
+      above: true,
+      below: "solid",
+    });
+  });
+
+  it("splits off from a merge's dot back into the lane that merged, when it's free", () => {
+    const { rows } = layoutTree(branches, [
+      m("main", "2019"),
+      m("school", "2020"),
+      m("exchange", "2021-01"),
+      m("internship", "2021-02"),
+      merge("exchange", "2021-06"),
+      merge("internship", "2021-09"),
+      m("internship", "2021-09", "the job"),
+    ]);
+    // Lane 2 is free too, but the job goes back to lane 3, where the internship was.
+    expect(rows[5]!.out).toEqual({ kind: "fork", from: 1, to: 3, color: "teal" });
+    expect(rows[6]!.lane).toBe(3);
+  });
+
+  it("forks as usual when the new start is on another date or off another branch", () => {
+    const later = layoutTree(branches, [
+      m("main", "2019"),
+      m("school", "2020"),
+      m("internship", "2021-01"),
+      merge("internship", "2021-06-30"),
+      m("internship", "2021-07-01"),
+    ]).rows;
+    expect(later[3]!.out).toBeUndefined();
+    expect(later[4]!.curve?.kind).toBe("fork");
+
+    // Merging into main, then splitting off school: not the same parent.
+    const elsewhere = layoutTree(branches, [
+      m("main", "2019"),
+      m("school", "2020"),
+      m("internship", "2021-01"),
+      merge("internship", "2021-06", "main"),
+      m("exchange", "2021-06"),
+    ]).rows;
+    expect(elsewhere[3]!.out).toBeUndefined();
+    expect(elsewhere[4]!.curve).toEqual({ kind: "fork", from: 1, to: 2, color: "orange" });
   });
 
   it("starts the root lane at its first dot", () => {

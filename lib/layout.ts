@@ -39,6 +39,11 @@ export interface Row {
   dot: DotShape;
   segments: Segment[];
   curve?: Curve;
+  /**
+   * A fork leaving from this row's dot, down to the next row: a branch that
+   * splits off from the same point a merge joined (same date, right after).
+   */
+  out?: Curve;
   /** The newest event: drawn as HEAD, with the lines fading out below. */
   isHead: boolean;
 }
@@ -59,7 +64,9 @@ export class TreeError extends Error {
  * Events are sorted by date. A branch's first event splits it off its parent
  * into the first free lane to the right of the parent; a merge event joins it
  * back and frees its lane for later branches. An event on a branch that has
- * merged splits it off again (e.g. going back to the same company).
+ * merged splits it off again (e.g. going back to the same company). When that
+ * split comes right after a merge into its parent, on the same date, it leaves
+ * from the merge's dot: one chapter ends and the next starts at one point.
  */
 export function layoutTree(branches: readonly Branch[], events: readonly TreeEvent[]): TreeLayout {
   const byId = indexBranches(branches);
@@ -80,6 +87,8 @@ export function layoutTree(branches: readonly Branch[], events: readonly TreeEve
 
     let curve: Curve | undefined;
     let startedLane: number | undefined;
+    // Split off from the dot of the merge just above (drawn in that row).
+    let fromMergeDot = false;
 
     if (!laneOf.has(branch.id)) {
       if (event.kind === "merge") {
@@ -94,8 +103,21 @@ export function layoutTree(branches: readonly Branch[], events: readonly TreeEve
             `Branch "${branch.id}" splits off "${branch.from}" at ${event.date}, but "${branch.from}" is not running then`,
           );
         }
-        startedLane = firstFreeLane(lanes, parentLane + 1);
-        curve = { kind: "fork", from: parentLane, to: startedLane, color: branch.color };
+        const previous = rows.at(-1);
+        fromMergeDot =
+          previous?.curve?.kind === "merge" &&
+          previous.lane === parentLane &&
+          !previous.out &&
+          dateKey(parseDate(previous.event.date)!) === dateKey(parseDate(event.date)!);
+        // Out of a merge's dot, back into the lane that merged when it's free: one "}" shape.
+        const mergedLane = previous?.curve?.from;
+        startedLane =
+          fromMergeDot && mergedLane !== undefined && mergedLane > parentLane && lanes[mergedLane] === undefined
+            ? mergedLane
+            : firstFreeLane(lanes, parentLane + 1);
+        const fork: Curve = { kind: "fork", from: parentLane, to: startedLane, color: branch.color };
+        if (fromMergeDot) previous!.out = fork;
+        else curve = fork;
       }
       lanes[startedLane] = branch.id;
       laneOf.set(branch.id, startedLane);
@@ -126,7 +148,7 @@ export function layoutTree(branches: readonly Branch[], events: readonly TreeEve
       segments.push({ lane, color: byId.get(id)!.color, above: true, below: "solid" });
     }
     if (startedLane !== undefined) {
-      segments.push({ lane: startedLane, color: branch.color, above: false, below: "solid" });
+      segments.push({ lane: startedLane, color: branch.color, above: fromMergeDot, below: "solid" });
     }
     segments.sort((a, b) => a.lane - b.lane);
 

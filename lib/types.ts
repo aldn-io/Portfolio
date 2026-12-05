@@ -43,7 +43,8 @@ interface BaseEvent {
   text?: string;
 }
 
-export type MilestoneEvent = BaseEvent & { kind: "milestone" };
+/** Without a title it is just a marker, e.g. HEAD at "now" on the branch you're on. */
+export type MilestoneEvent = Omit<BaseEvent, "title"> & { kind: "milestone"; title?: string };
 export type ProjectEvent = BaseEvent & { kind: "project"; project: Project };
 /**
  * Ends `branch` and joins it back into `into` (by default the branch it split

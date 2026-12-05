@@ -53,6 +53,7 @@ function TreeRow({ row, headAction }: { row: Row; headAction?: Action }) {
           <SegmentLines key={segment.lane} segment={segment} />
         ))}
         {row.curve && <CurveLine curve={row.curve} />}
+        {row.out && <CurveLine curve={row.out} fromDot />}
         <i className={cx(styles.dot, styles[row.dot])} style={dotVars} />
       </div>
 
@@ -109,15 +110,17 @@ function SegmentLines({ segment }: { segment: Segment }) {
   );
 }
 
-function CurveLine({ curve }: { curve: Curve }) {
+/** `fromDot`: a fork that leaves from this row's dot and runs down into the next row. */
+function CurveLine({ curve, fromDot = false }: { curve: Curve; fromDot?: boolean }) {
   const left = Math.min(curve.from, curve.to);
   // A fork's vertical part is on the new branch; a merge's is on the ending one.
   const verticalLane = curve.kind === "fork" ? curve.to : curve.from;
   const side = verticalLane > left ? "Right" : "Left";
+  const kind = fromDot ? "forkOut" : curve.kind;
 
   return (
     <i
-      className={cx(styles.curve, styles[`${curve.kind}${side}`])}
+      className={cx(styles.curve, styles[`${kind}${side}`])}
       style={vars({ "--i": left, "--n": Math.abs(curve.from - curve.to), "--c": curve.color })}
     />
   );

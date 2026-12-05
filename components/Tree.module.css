@@ -104,6 +104,24 @@
   border-bottom-left-radius: 14px;
 }
 
+/* A fork out of a merge's dot: across from the dot, then down into the next row. */
+.forkOutRight,
+.forkOutLeft {
+  top: calc(var(--y) - 1px);
+  bottom: 0;
+  border-top-width: 2px;
+}
+
+.forkOutRight {
+  border-right-width: 2px;
+  border-top-right-radius: 14px;
+}
+
+.forkOutLeft {
+  border-left-width: 2px;
+  border-top-left-radius: 14px;
+}
+
 /* Dotted leader from a dot to its row's text (not on bare end-of-branch rows); lines cross over it. */
 .tick {
   top: calc(var(--y) - 1px);
