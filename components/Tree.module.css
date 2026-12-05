@@ -1,0 +1,212 @@
+/*
+ * Graph geometry: --L is the lane width, --y the height of the dots inside a
+ * row. Pieces get --i (lane), --n (lanes spanned) and --c (color) inline.
+ */
+.tree {
+  --L: 36px;
+  --y: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .tree {
+    --L: 22px;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 18px;
+}
+
+.graph {
+  position: relative;
+  flex: none;
+  width: calc(var(--L) * var(--lanes));
+}
+
+.graph > i {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+}
+
+.line {
+  left: calc(var(--L) * (var(--i) + 0.5) - 1px);
+  width: 2px;
+  background: var(--c);
+  z-index: 1;
+}
+
+.full {
+  top: 0;
+  bottom: 0;
+}
+
+.up {
+  top: 0;
+  height: var(--y);
+}
+
+.down {
+  top: var(--y);
+  bottom: 0;
+}
+
+.fade {
+  top: var(--y);
+  bottom: 0;
+  left: calc(var(--L) * (var(--i) + 0.5) - 1px);
+  border-left: 2px dashed var(--c);
+  opacity: 0.4;
+}
+
+.curve {
+  left: calc(var(--L) * (var(--i) + 0.5) - 1px);
+  width: calc(var(--L) * var(--n) + 2px);
+  border: 0 solid var(--c);
+  z-index: 2;
+}
+
+.forkRight,
+.forkLeft {
+  top: 8px;
+  height: calc(var(--y) - 8px);
+  border-top-width: 2px;
+}
+
+.forkRight {
+  border-right-width: 2px;
+  border-top-right-radius: 14px;
+}
+
+.forkLeft {
+  border-left-width: 2px;
+  border-top-left-radius: 14px;
+}
+
+.mergeRight,
+.mergeLeft {
+  top: 0;
+  height: calc(var(--y) + 1px);
+  border-bottom-width: 2px;
+}
+
+.mergeRight {
+  border-right-width: 2px;
+  border-bottom-right-radius: 14px;
+}
+
+.mergeLeft {
+  border-left-width: 2px;
+  border-bottom-left-radius: 14px;
+}
+
+/* Dotted leader from a dot to its row's text (not on bare end-of-branch rows); lines cross over it. */
+.tick {
+  top: calc(var(--y) - 1px);
+  /* Starts at the dot's edge, stops 10px short of the text (the row gap is 18px). */
+  left: calc(var(--L) * (var(--i) + 0.5) + 8px);
+  right: -8px;
+  border-top: 2px dotted var(--c);
+  opacity: 0.6;
+}
+
+.dot {
+  top: calc(var(--y) - 8px);
+  left: calc(var(--L) * (var(--i) + 0.5) - 8px);
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--c);
+  border-radius: 50%;
+  background: var(--bg);
+  z-index: 3;
+}
+
+.diamond {
+  border-radius: 3px;
+  background: var(--c);
+  transform: rotate(45deg) scale(0.8);
+}
+
+.head {
+  background: var(--c);
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 6px var(--c);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 0 44px;
+}
+
+.compact .content {
+  padding-bottom: 20px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  margin: 0;
+  font: 500 12px/1 var(--font-mono), monospace;
+  color: var(--muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.title {
+  margin: 10px 0 0;
+  font: 700 24px/1.25 var(--font-display), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  margin: 8px 0 0;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.action:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
