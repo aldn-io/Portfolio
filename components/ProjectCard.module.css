@@ -11,8 +11,11 @@
 
 .shot {
   position: relative;
-  flex: 1 1 220px;
-  aspect-ratio: 16 / 10;
+  /* Square, the shape of the pictures: a fixed size beside the text, or above it when the card wraps. */
+  flex: 0 0 200px;
+  align-self: flex-start;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 8px;
   background: var(--surface-muted);
