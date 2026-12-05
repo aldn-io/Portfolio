@@ -162,7 +162,6 @@ export const events = [
       image: "/projects/gravity-fight.jpg",
       imageAlt: "Gravity Fight title art: a neon rocket and revolver around planets",
       tags: ["Godot"],
-      links: [{ label: "Trailer", href: "https://www.youtube.com/watch?v=HXhCeTPcR6c" }],
     },
   },
   {
@@ -175,7 +174,6 @@ export const events = [
       image: "/projects/prophunt.jpg",
       imageAlt: "Two hunter characters to choose from in Prophunt",
       tags: ["Unity"],
-      links: [{ label: "Trailer", href: "https://www.youtube.com/watch?v=IeKeR6lU2Zg" }],
     },
   },
   {
