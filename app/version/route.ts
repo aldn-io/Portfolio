@@ -1,5 +1,5 @@
 // Public build info, read at run time so one image works everywhere
-// (same contract as the other aldn-io apps: see the deploy playbook).
+// (CI bakes in the image and commit; k8s:deploy sets the rollout time).
 export const dynamic = "force-dynamic";
 
 export function GET() {

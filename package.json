@@ -11,9 +11,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "k8s:ghcr": "node scripts/k8s.mjs ghcr",
+    "k8s:deployer": "node scripts/k8s.mjs deployer",
+    "k8s:deploy": "node scripts/k8s.mjs deploy",
+    "k8s:follow": "node scripts/k8s.mjs follow"
   },
   "dependencies": {
     "next": "16.5.0",

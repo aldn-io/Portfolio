@@ -39,7 +39,34 @@ which event is wrong.
 
 ## Deploy
 
-Same shape as the other aldn-io apps: `NEXT_OUTPUT=standalone` switches
-`next build` to standalone output for the container, and `GET /version`
-returns `APP_IMAGE`, `APP_COMMIT` and `APP_DEPLOYED_AT`. The Dockerfile, CI
-workflow and k8s manifests are not added yet.
+Merging to `main` ships the site to `https://portfolio.aldn.io`:
+
+1. CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build, then
+   builds the arm64 image (`Dockerfile`, Next.js standalone) and pushes it to
+   GHCR as `ghcr.io/aldn-io/portfolio:main-<run>-<sha7>`. The image job is
+   skipped until the repository variable `DEPLOY` is `true`.
+2. Next to the cluster, `npm run k8s:follow` runs every minute. When GHCR has
+   a newer build than the one running, it checks out that commit and runs
+   `k8s:deploy`, which applies `deploy/k8s` with that tag, waits up to five
+   minutes and rolls back if the new pods don't come up.
+
+GitHub never reaches the cluster: the follower pulls. The newest build always
+wins, so a rollback is a revert pushed to `main`.
+
+`GET /version` returns `APP_IMAGE`, `APP_COMMIT` and `APP_DEPLOYED_AT`, to
+check what is live:
+
+```bash
+curl -s https://portfolio.aldn.io/version
+```
+
+One-time setup, with an admin kubeconfig (`scripts/k8s.mjs` documents each
+command):
+
+```bash
+npm run k8s:ghcr < <read:packages token file>     # namespace + image pull secret
+npm run k8s:deployer -- ~/.kube/portfolio-deployer  # namespace-limited deploy account
+```
+
+The follower then runs `GHCR_TOKEN_FILE=… KUBECONFIG=~/.kube/portfolio-deployer
+npm run k8s:follow` from a clone of this repository.

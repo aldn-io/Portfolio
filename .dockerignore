@@ -1,0 +1,13 @@
+# Only what the build needs goes into the image's context.
+.git
+.github
+node_modules
+.next
+.env*
+coverage
+*.tsbuildinfo
+next-env.d.ts
+*.md
+deploy
+Dockerfile
+.dockerignore
