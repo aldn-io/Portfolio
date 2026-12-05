@@ -11,7 +11,7 @@ interface ProjectCardProps {
 export function ProjectCard({ title, text, project }: ProjectCardProps) {
   const { image, imageAlt, imageDark, imageFit = "cover", tags, links, note } = project;
   const alt = imageAlt ?? "";
-  const sizes = "(max-width: 640px) 100vw, 240px";
+  const sizes = "200px";
 
   return (
     <article className={styles.card}>

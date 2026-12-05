@@ -159,7 +159,7 @@ export const events = [
     title: "Gravity Fight",
     text: "A fighting game built on real gravity, played on one screen with controllers. First-semester capstone game at Keimyung University, three months in a team of four. Worked on the gameplay and the gravity physics.",
     project: {
-      image: "/projects/gravity-fight.jpg",
+      image: "/projects/gravity-fight-title.jpg",
       imageAlt: "Gravity Fight title in pink neon, with a rocket and a revolver",
       tags: ["Godot"],
     },
