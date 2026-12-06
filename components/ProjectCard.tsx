@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/lib/types";
+import { DemoDialog } from "./DemoDialog";
 import styles from "./ProjectCard.module.css";
 
 interface ProjectCardProps {
@@ -9,7 +10,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ title, text, project }: ProjectCardProps) {
-  const { image, imageAlt, imageDark, imageFit = "cover", tags, links, note } = project;
+  const { image, imageAlt, imageDark, imageFit = "cover", tags, links, demo, note } = project;
   const alt = imageAlt ?? "";
   const sizes = "200px";
 
@@ -49,9 +50,10 @@ export function ProjectCard({ title, text, project }: ProjectCardProps) {
             ))}
           </ul>
         )}
-        {links && links.length > 0 && (
+        {(demo || (links && links.length > 0)) && (
           <div className={styles.links}>
-            {links.map((link) => (
+            {demo && <DemoDialog title={title} demo={demo} />}
+            {links?.map((link) => (
               <a key={link.label} href={link.href} className={styles.link}>
                 {link.label}
               </a>

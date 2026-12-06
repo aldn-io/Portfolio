@@ -29,6 +29,7 @@ import type { Branch, TreeEvent } from "@/lib/types";
  *       imageDark: "/projects/name-white.png", // optional, shown in dark mode
  *       tags: ["Next.js", "Supabase"],
  *       links: [{ label: "Source code", href: "https://github.com/…" }],
+ *       demo: { label: "Play in browser", src: "/demos/name.html" }, // opens in a modal
  *       note: "Discontinued.", // small print under the links; optional
  *     },
  *   },
@@ -174,6 +175,23 @@ export const events = [
       image: "/projects/prophunt.jpg",
       imageAlt: "Two hunter characters to choose from in Prophunt",
       tags: ["Unity"],
+    },
+  },
+  {
+    kind: "project",
+    branch: "exchange",
+    date: "2025-03",
+    title: "3D-Party",
+    text: "A handheld game console on an ESP32: a small screen, a joystick, two buttons and a buzzer. Six games, from Minesweeper, Memory, Breakout and Pong to a small 3D shooter, plus Connect 4 against a second console over ESP-NOW. Built at Keimyung University in a team of two: my teammate designed the custom PCB, I wrote all the code.",
+    project: {
+      image: "/projects/3d-party.jpg",
+      imageAlt: "Two 3D-Party consoles playing Connect 4 against each other",
+      tags: ["ESP32", "C++", "ESP-NOW"],
+      demo: {
+        label: "Play in browser",
+        src: "/demos/3d-party.html",
+        hint: "Two consoles side by side. Player 1: WASD, F, G. Player 2: arrows, K, L.",
+      },
     },
   },
   {

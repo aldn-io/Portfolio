@@ -48,6 +48,7 @@ describe("layoutTree", () => {
       ["Exchange at Keimyung University", 3, "exchange"],
       ["Gravity Fight", 3, "exchange"],
       ["Prophunt", 3, "exchange"],
+      ["3D-Party", 3, "exchange"],
       ["Back from Daegu", 1, "epitech"],
       ["Back at Pixilib", 3, "pixilib"],
       ["(pixilib ends)", 1, "epitech"],
