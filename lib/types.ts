@@ -13,9 +13,20 @@ export interface ProjectLink {
   href: string;
 }
 
+/** A page under /public that runs the project, opened in a modal from the card. */
+export interface ProjectDemo {
+  /** Button text, e.g. "Play in browser". */
+  label: string;
+  /** Path under /public, e.g. "/demos/game.html". */
+  src: string;
+  /** One line shown above the demo, e.g. the controls. */
+  hint?: string;
+}
+
 export interface Project {
   tags?: string[];
   links?: ProjectLink[];
+  demo?: ProjectDemo;
   /** Small print under the links, e.g. that a project is discontinued. */
   note?: string;
   /** Path under /public, e.g. "/projects/coffee.png". Leave it out for a card without image. */
