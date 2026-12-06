@@ -23,6 +23,7 @@ export const site: Site = {
   handle: "aldn",
   name: "Antonin Laudon",
   tagline: "Developer based in Toulouse, France.",
+  email: "contact@aldn.io",
   links: {
     home: "https://aldn.io",
     github: "https://github.com/aldn-io",
