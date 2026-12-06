@@ -86,6 +86,8 @@ export const events = [
     title: "Zappy",
     text: "A network game: AI players gather food and stones on a tile map and level up through group rituals; the first team with six players at the top level wins. Server in C, live viewer in C++ with Raylib. Epitech end-of-year project in a team of six. Built the AI client: players that feed themselves, collect stones and call each other to level up together.",
     project: {
+      image: "/projects/zappy.jpg",
+      imageAlt: "The Zappy viewer: players on a grid of grass tiles strewn with food and stones",
       tags: ["C", "C++", "Raylib"],
       links: [{ label: "Source code", href: "https://github.com/chaquentin/zappy" }],
     },
