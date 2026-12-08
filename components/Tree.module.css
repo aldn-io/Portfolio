@@ -37,7 +37,8 @@
   left: calc(var(--L) * (var(--i) + 0.5) - 1px);
   width: 2px;
   background: var(--c);
-  z-index: 1;
+  /* Over the curves: a branch comes out from under the line it leaves, joins or crosses. */
+  z-index: 2;
 }
 
 .full {
@@ -67,7 +68,7 @@
   left: calc(var(--L) * (var(--i) + 0.5) - 1px);
   width: calc(var(--L) * var(--n) + 2px);
   border: 0 solid var(--c);
-  z-index: 2;
+  z-index: 1;
 }
 
 .forkRight,
