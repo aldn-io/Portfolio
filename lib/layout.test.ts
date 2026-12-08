@@ -58,6 +58,7 @@ describe("layoutTree", () => {
       ["(capgemini ends)", 1, "epitech"],
       ["Developer at Capgemini", 3, "capgemini"],
       ["Graduated from Epitech", 0, "main"],
+      ["aldn.io", 0, "main"],
       ["(capgemini)", 3, "capgemini"],
     ]);
     // Capgemini is still running: HEAD sits on it, main and capgemini fade out below.
