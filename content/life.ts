@@ -249,6 +249,22 @@ export const events = [
     title: "Graduated from Epitech",
     text: "State-approved Master's-level degree (EQF level 7) in software engineering and IT security, plus the Software Engineering Expert certification (RNCP level 7).",
   },
+  {
+    kind: "project",
+    branch: "main",
+    date: "2026-12",
+    title: "aldn.io",
+    text: "A platform that lists the apps I make for fun.",
+    project: {
+      image: "/projects/aldn.svg",
+      imageAlt: "aldn.io logo: an orange letter A made of square cells",
+      tags: ["Next.js", "TypeScript"],
+      links: [
+        { label: "Website", href: "https://aldn.io" },
+        { label: "Source code", href: "https://github.com/aldn-io/ALDN" },
+      ],
+    },
+  },
 
   // HEAD: where things stand today.
   {
