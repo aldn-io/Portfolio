@@ -70,3 +70,9 @@ npm run k8s:deployer -- ~/.kube/portfolio-deployer  # namespace-limited deploy a
 
 The follower then runs `GHCR_TOKEN_FILE=… KUBECONFIG=~/.kube/portfolio-deployer
 npm run k8s:follow` from a clone of this repository.
+
+## License
+
+The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE): you can read, use and change it for any non-commercial purpose, but not for commercial use.
+
+All rights reserved on the content: the text and dates in `content/` and the pictures in `public/projects/`. The 3D-Party emulator in `public/demos/` is a team project and is not covered by this license.
