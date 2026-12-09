@@ -75,4 +75,6 @@ npm run k8s:follow` from a clone of this repository.
 
 The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE): you can read, use and change it for any non-commercial purpose, but not for commercial use.
 
+If you use it, please credit Antonin Laudon ([aldn.io](https://aldn.io)).
+
 All rights reserved on the content: the text and dates in `content/` and the pictures in `public/projects/`. The 3D-Party emulator in `public/demos/` is a team project and is not covered by this license.
